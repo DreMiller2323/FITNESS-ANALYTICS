@@ -1,27 +1,26 @@
 'use server'
-import Plan from '../fitness/page'
+import Plan from '../benchPlan/page'
 import {auth} from '../../lib/auth';
-import {Suspense} from 'react'
-import Analytics from '../analytics/page';
-import Image from "next/image";
-// import Analytics from '../fitnessInfo/page'
+import {Suspense} from 'react';
+import SquatPlan from '../squatPlan/page';
 import { redirect } from 'next/navigation'
-
+import DeadPlan from '../deadPlan/page'
 export default async  function Page() {
     const session =  await auth()
  if (!session) return <div>Not authenticated</div>
     return (
     <main className='plan'>
    <div>
-    
- <Analytics/>
-     </div>
-        <div>
-        <Plan/>
 </div>
 <div>
+<Plan/>
 </div>
-      
+<div>
+<SquatPlan/>
+</div>
+<div>
+ <DeadPlan/>
+  </div>
 </main>
  
     );

@@ -17,9 +17,9 @@ import useSWR from 'swr'
 const fetcher = (url) =>
   fetch(url).then((r) => r.json())
 
-export default function Analytics() {
+export default function BenchAnalytics() {
   const { data, error, isLoading } = useSWR(
-    '/api/analytics',
+    '/api/benchStats',
     fetcher
   )
   console.log(data)
@@ -41,7 +41,7 @@ export default function Analytics() {
         <XAxis
           dataKey="created_at"
           tickFormatter={(value) =>
-            new Date(value).toISOString()
+            new Date(value).toDateString()
             }
           name="Date"
         />
@@ -61,7 +61,7 @@ export default function Analytics() {
 
         <Line
           type="monotone"
-          dataKey="one_rep_max"
+          dataKey="bench_max"
           stroke="#8884d8"
           name = "One Rep Max"
         />

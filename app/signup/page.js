@@ -10,6 +10,8 @@ export default function Signup() {
     e.preventDefault()
     const formData = new FormData(e.currentTarget);
     const name = formData.get("name");
+     const body_weight = formData.get("body_weight");
+
     const email = formData.get("email");
     const password = formData.get("password");
     for (let [key, value] of formData.entries()) {
@@ -23,7 +25,8 @@ export default function Signup() {
         body: JSON.stringify({
           name,
           email,
-          password
+          password,
+          body_weight
         }),
       });
 
@@ -60,6 +63,13 @@ redirect('/login')
           type="text"
           placeholder="Password"
           name="password"
+        /><br />
+          <label className = "block text-gray-700 text-sm font-bold mb-2" htmlFor="body_weight">Body Weight:</label>
+        <input
+         className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          type="number"
+          placeholder="Body Weight"
+          name="body_weight"
         /><br />
         <div>
 <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full">

@@ -1,13 +1,14 @@
-import Image from "next/image";
 
-export default function Home() {
+import Image from 'next/image'
+ 
+export default function Page() {
   return (
-    <div className="Home">
-      <main className="Home2">
-   <div>
-    Hello
-      </div>
-      </main>
-    </div>
-  );
+    <Image
+      src="/powerlifter.png"
+      width={500}
+      height={500}
+      className = "home-photo"
+      alt="Picture of the author"
+    />
+  )
 }

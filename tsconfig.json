@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "app/layout.tsx", "next.config.ts", "auth.config.ts", "app/dashboard/page.jsx", "app/dashboard/analytics/page.js"  ],
+, "app/layout.tsx", "next.config.ts", "auth.config.ts", "app/dashboard/page.jsx", "app/dashboard/benchAnalytics/page.js"  ],
   "exclude": ["node_modules"]
 }

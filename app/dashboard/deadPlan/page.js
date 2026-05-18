@@ -1,15 +1,12 @@
 'use client'
- //decided to use swr as this page is at an outer leaflet of the nextjs app therefore we dont want to use a server component 
- //and expose our data out here.
 import useSWR from 'swr';
-import Image from "next/image";
-
 const fetcher = (url) => fetch(url).then((r) => r.json())
-export default function Plan() {
+export default function DeadPlan() {
 const { data, error, isLoading } = useSWR(
-    '/api/fitness',
+    '/api/dead',
     fetcher
   )
+console.log(data)
 console.log(error)
   if (isLoading) return <div>Loading...</div>
   if (error) return <div>Error: {error.message}</div>
@@ -17,7 +14,7 @@ console.log(error)
   return (
 <div className='plan'>
   <div className='week_One'>
-
+<h1>Deadlift Plan</h1>
 {data.map((plan) => (
 
   <div key={plan.id}>{`Week1: ${plan.week_one} IBS`}</div>

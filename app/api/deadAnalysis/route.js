@@ -15,7 +15,7 @@ export async function GET(request) {
     const user_id = session.user.id
 
     const sql = `
-      SELECT exercise_name, one_rep_max,created_at FROM client_details WHERE user_id= ?
+      SELECT dead_max, created_at FROM dead_lift WHERE user_id= ?
     `
      const [rows] = await db.execute(sql, [user_id])
 
